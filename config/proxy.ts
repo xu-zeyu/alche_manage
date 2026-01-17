@@ -12,7 +12,7 @@
 export default {
   // 如果需要自定义本地开发服务器  请取消注释按需调整
   dev: {
-    // localhost:8000/api/** -> https://preview.pro.ant.design/api/**
+    // localhost:8000/api/** -> http://localhost:8081/**
     '/api/': {
       // 要代理的地址
       target: 'http://localhost:8081',
@@ -20,21 +20,10 @@ export default {
       pathRewrite: { '^\/api/': '' },
     },
   },
-  /**
-   * @name 详细的代理配置
-   * @doc https://github.com/chimurai/http-proxy-middleware
-   */
   test: {
-    // localhost:8000/api/** -> https://preview.pro.ant.design/api/**
+    // localhost:8000/api/** -> https://proapi.azurewebsites.net/**
     '/api/': {
       target: 'https://proapi.azurewebsites.net',
-      changeOrigin: true,
-      pathRewrite: { '^': '' },
-    },
-  },
-  pre: {
-    '/api/': {
-      target: 'your pre url',
       changeOrigin: true,
       pathRewrite: { '^': '' },
     },

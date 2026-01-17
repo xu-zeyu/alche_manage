@@ -1,40 +1,33 @@
 import request from '@/utils/http/index'
 import Qs from 'qs'
+import type { ApiResponse } from './product/types'
+
+interface CurrentUser {
+  avatar?: string;
+  name?: string;
+  authority?: string[];
+}
 
 /** 获取当前的用户 GET /api/currentUser */
-export async function currentUserApi() {
+export async function currentUserApi(): Promise<ApiResponse<CurrentUser>> {
   return request({
     url: '/admin/info',
     method: 'get',
   });
 }
 
-/** 登录接口 POST /oauth/token */
-export async function login(body: API.LoginParams) {
+/** 登录接口 POST /login/sms */
+export async function login(body: API.LoginParams): Promise<ApiResponse<any>> {
   return request({
-    url: '/oauth/token',
-    auth: {
-      username: 'user_center_manage',
-      password: 'secret_key',
-    },
+    url: '/login/sms',
     method: 'post',
-    headers: {
-      'Content-Type': 'application/x-www-form-urlencoded'
-    },
-    data: Qs.stringify({
-      username: body.username,
-      password: body.password,
-      client_id: 'user_center_manage',
-      grant_type: 'password',
-      scope: 'write',
-      client_secret: 'secret_key',
-    }),
+    data: body,
   });
 }
 
-const BASE_SELF_PATH = '/self'
+const BASE_SELF_PATH = 'admin/self'
 // 获取用户权限信息
-export const getSelfInfo = async () =>
+export const getSelfInfo = async (): Promise<ApiResponse<any>> =>
   request({
     url: BASE_SELF_PATH,
     method: 'get'

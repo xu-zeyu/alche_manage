@@ -32,7 +32,7 @@ requestArr.forEach(s => s.interceptors.request.use(
     }
     // 自动添加token
     if (localStorage.getItem('Token')) {
-      config.headers.Authorization = 'Bearer' + localStorage.getItem('Token')
+      config.headers.Authorization = 'Bearer ' + localStorage.getItem('Token')
     }
     return config
   },
@@ -50,9 +50,10 @@ service.interceptors.response.use(
     console.log(error.request)
     if (error.response) {
       const response = error.response
-      // console.log(response)
+
       if (response.status === 401) {
         // token过期, 刷新token
+        localStorage.removeItem('Token')
       } else if (response.status === 429) {
         await message.error('请求重复,请稍后再试或者刷新后再试')
         error.alreadyHandler = true
@@ -83,7 +84,7 @@ export const commonModelErrorHandler = (e: any) => {
     if (e.response.status === 404) {
       message.error('资源不存在');
     } else if (e.response.status === 400) {
-      message.error('参数错误');
+      message.error(e.response?.data?.msg ||  '参数错误');
     } else {
       message.error(e.response.data.debug || e.response.data.msg || '服务器错误' );
     }

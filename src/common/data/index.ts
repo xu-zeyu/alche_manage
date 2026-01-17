@@ -8,7 +8,20 @@ export enum AdminAccess {
   BANNER = 'BANNER',
   BANNER_LIST = 'BANNER_LIST',
   BANNER_LIST_CREATE = 'BANNER_LIST_CREATE',
-  BANNER_LIST_UPDATE = 'BANNER_LIST_UPDATE'
+  BANNER_LIST_UPDATE = 'BANNER_LIST_UPDATE',
+  BANNER_LIST_DELETE = 'BANNER_LIST_DELETE',
+
+  PRODUCT = 'PRODUCT',
+  PRODUCT_LIST = 'PRODUCT_LIST',
+  PRODUCT_LIST_CREATE = 'PRODUCT_LIST_CREATE',
+  PRODUCT_LIST_UPDATE = 'PRODUCT_LIST_UPDATE',
+  PRODUCT_LIST_DELETE = 'PRODUCT_LIST_DELETE',
+
+  USER = 'USER',
+  USER_LIST = 'USER_LIST',
+  USER_LIST_CREATE = 'USER_LIST_CREATE',
+  USER_LIST_UPDATE = 'USER_LIST_UPDATE',
+  USER_LIST_DELETE = 'USER_LIST_DELETE'
 }
 
 export const ADMIN_ACCESS_ALL: AdminAccess[] = Object.keys(AdminAccess)
@@ -20,7 +33,23 @@ export const ADMIN_ACCESS_ALL: AdminAccess[] = Object.keys(AdminAccess)
 export const AdminRole = {
   BANNER: {
     BANNER_LIST: [
-      AdminAccess.BANNER_LIST_CREATE
+      AdminAccess.BANNER_LIST_CREATE,
+      AdminAccess.BANNER_LIST_UPDATE,
+      AdminAccess.BANNER_LIST_DELETE,
+    ],
+  },
+  PRODUCT: {
+    PRODUCT_LIST: [
+      AdminAccess.PRODUCT_LIST_CREATE,
+      AdminAccess.PRODUCT_LIST_UPDATE,
+      AdminAccess.PRODUCT_LIST_DELETE,
+    ],
+  },
+  USER: {
+    USER_LIST: [
+      AdminAccess.USER_LIST_CREATE,
+      AdminAccess.USER_LIST_UPDATE,
+      AdminAccess.USER_LIST_DELETE,
     ],
   },
 }

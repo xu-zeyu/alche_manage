@@ -1,15 +1,16 @@
 import request from '@/utils/http/index'
+import type { ApiResponse } from './product/types'
 
-export async function bannerListApi(params: any) {
+export async function bannerListApi(params: any): Promise<ApiResponse<any>> {
   return request({
-    url: '/banner/list',
+    url: '/banner/page',
     method: 'get',
     params
   });
 }
 
 
-export async function bannerByOneApi(id: number) {
+export async function bannerByOneApi(id: number): Promise<ApiResponse<any>> {
   return request({
     url: `/banner/${id}`,
     method: 'get',

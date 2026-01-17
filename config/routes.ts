@@ -29,6 +29,25 @@ export default [
     component: './Welcome',
   },
   {
+    path: '/user',
+    name: 'user',
+    access: 'USER',
+    routes:[
+      {
+        path:'user',
+        redirect: '/user/list',
+        access: 'USER'
+      },
+      {
+        name:'userList',
+        icon: 'team',
+        path:'/user/list',
+        component: './user/list',
+        access: 'USER_LIST'
+      },
+    ]
+  },
+  {
     path: '/banner',
     name: 'banner',
     access:'BANNER',
@@ -47,6 +66,25 @@ export default [
       },
     ]
 
+  },
+  {
+    path: '/product',
+    name: 'product',
+    access:'PRODUCT',
+    routes:[
+      {
+        path:'product',
+        redirect: '/product/list',
+        access:'PRODUCT'
+      },
+      {
+        name:'productList',
+        icon: 'shoppingCart',
+        path:'/product/list',
+        component: './product/list',
+        access:'PRODUCT_LIST'
+      },
+    ]
   },
   {
     path: '/',

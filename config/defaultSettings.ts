@@ -9,10 +9,9 @@ const Settings: ProLayoutProps & {
   btnPrimaryBg: string;
 } = {
   navTheme: 'light',
-  // 拂晓蓝
-  colorPrimary: '#1890ff',
-  btnPrimaryBg: "#f6343c",
-  layout: 'mix',
+  colorPrimary: '#2F54EB',
+  layout: 'side',
+  siderMenuType: 'group',
   contentWidth: 'Fluid',
   fixedHeader: false,
   fixSiderbar: true,

@@ -14,8 +14,6 @@ import defaultSettings from '../config/defaultSettings';
 import '@ant-design/v5-patch-for-react-19';
 import {UserModule} from "@/store/modules/user";
 import logo from '@/assets/logo.png'
-import {QueryParamProvider} from "use-query-params";
-import {ReactRouter6Adapter} from "use-query-params/adapters/react-router-6";
 
 
 const isDev = process.env.NODE_ENV === 'development';
@@ -60,7 +58,6 @@ export const layout: RunTimeLayoutConfig = ({
     waterMarkProps: {
       content: '金故商城',
     },
-    footerRender: () => <Footer/>,
     onPageChange: () => {
       const token = localStorage.getItem('Token') || ''
       const {location} = history;

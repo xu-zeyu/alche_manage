@@ -24,10 +24,6 @@ const BannerList: React.FC = () => {
   const actionRef = useRef<ActionType>(null);
   const formRef = useRef<ProFormInstance>(undefined);
 
-  const editBanner = async (id: number) => {
-    const res = await bannerByOneApi(id)
-    console.log(res)
-  }
 
   const columns: ProColumns<BannerItem>[] = [
     {
@@ -49,16 +45,6 @@ const BannerList: React.FC = () => {
       key: 'description',
       width: 190,
       search: false,
-    },
-    {
-      title: '更新时间',
-      dataIndex: 'updatedAt',
-      key: 'updatedAt',
-      search: false,
-      width: 80,
-      valueType: 'dateTime',
-      // 指定查询时，表单项的value会映射到两个字段上，即startTimeBegin和startTimeEnd
-      sorter: (a: any, b: any) => dayjs(a.startTime).unix() - dayjs(b.startTime).unix(),
     },
     {
       title: '开始时间',
@@ -87,8 +73,13 @@ const BannerList: React.FC = () => {
       width: 60,
       render: (cellValue: React.ReactNode, entity: BannerItem) => <>
         <AccessBtnAuth authority={AdminAccess.BANNER_LIST_UPDATE}>
-          <Button color="primary" variant="text" onClick={() => editBanner(entity.id)}>
+          <Button color="primary" variant="text" onClick={() => handleEdit(entity)}>
             编辑
+          </Button>
+        </AccessBtnAuth>
+        <AccessBtnAuth authority={AdminAccess.BANNER_LIST_DELETE}>
+          <Button color="primary" variant="text" onClick={() => handleDelete(entity)}>
+            删除
           </Button>
         </AccessBtnAuth>
       </>,
@@ -96,13 +87,11 @@ const BannerList: React.FC = () => {
     },
   ];
 
-  const handleEdit = (record: BannerItem) => {
-    // TODO: 实现编辑逻辑
-    console.log('编辑:', record);
+  const handleEdit = async (record: BannerItem) => {
+    const res = await bannerByOneApi(record.id)
   };
 
   const handleDelete = (record: BannerItem) => {
-    // TODO: 实现删除逻辑
     console.log('删除:', record);
   };
 
@@ -117,7 +106,7 @@ const BannerList: React.FC = () => {
     const res: any = await bannerListApi(newParams)
     return {
       data: res.data.records,
-      success: res.code === 200,
+      success: res.code == "200",
       total: res.data.total,
     };
   };

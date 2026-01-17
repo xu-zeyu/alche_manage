@@ -1,5 +1,5 @@
-import {PageContainer} from '@ant-design/pro-components';
-import {useModel} from '@umijs/max';
+import { useModel } from '@umijs/max';
+import { PageContainer } from '@ant-design/pro-components';
 import {Button, Card, theme} from 'antd';
 import React, {useEffect, useState} from 'react';
 import {currentUserApi} from '@/services/api';
@@ -9,22 +9,25 @@ import {AdminAccess} from "@/common/data";
 interface UserData {
   id: number;
   username: string;
-  email: string;
+  realName: string;
   phone: string;
   avatar: string;
+  createdTime: string;
+  lastLoginTime: string;
+  role: any;
+  updatedTime: string;
   position: string;
-  remark: string;
 }
 
 const Welcome: React.FC = () => {
-  const { token } = theme.useToken();
-  const { initialState } = useModel('@@initialState');
+  const {token} = theme.useToken();
+  const {initialState} = useModel('@@initialState');
   const [userData, setUserData] = useState<UserData | null>(null);
 
   const fetchUserData = async () => {
     try {
       const response: any = await currentUserApi();
-      if (response.code === 200) {
+      if (response.code == "200") {
         setUserData(response.data);
       }
     } catch (error) {
@@ -58,9 +61,7 @@ const Welcome: React.FC = () => {
                 : 'background-image: linear-gradient(75deg, #FBFDFF 0%, #F5F7FF 100%)',
           },
         }}
-        actions={[
-
-        ]}
+        actions={[]}
       >
         <div
           style={{
@@ -77,7 +78,7 @@ const Welcome: React.FC = () => {
               color: token.colorTextHeading,
             }}
           >
-            欢迎回来, {userData?.username || '用户'}
+            欢迎回来, {userData?.realName || '用户'}
           </div>
           <p
             style={{
@@ -89,7 +90,7 @@ const Welcome: React.FC = () => {
               width: '65%',
             }}
           >
-            您当前的角色是: {userData?.position || '未设置'}
+            您当前的角色是: {userData?.role?.description || '未设置'}
           </p>
           <div
             style={{
@@ -116,24 +117,10 @@ const Welcome: React.FC = () => {
                   }}
                 />
                 <div>
-                  <div style={{ fontSize: '16px', color: token.colorText }}>
+                  <div style={{fontSize: '16px', color: token.colorText}}>
                     {userData.username}
                   </div>
-                  <div style={{ fontSize: '12px', color: token.colorTextSecondary }}>
-                    {userData.email}
-                  </div>
                 </div>
-              </div>
-            )}
-            {userData?.remark && (
-              <div
-                style={{
-                  fontSize: '14px',
-                  color: token.colorTextSecondary,
-                  lineHeight: '22px',
-                }}
-              >
-                {userData.remark}
               </div>
             )}
           </div>

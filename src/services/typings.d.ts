@@ -11,6 +11,7 @@ declare namespace API {
   type LoginParams = {
     username: string;
     password: string;
+    smsCode: string;
   };
 
   type NoticeIconItemType = 'notification' | 'message' | 'event';
